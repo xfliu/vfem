@@ -52,6 +52,7 @@ include(joinpath(@__DIR__, "support", "refmoment.jl"))
     include("test_build_ecr_dof_ordering.jl")
     include("test_create_matrix_enriched_crouzeix_raviart.jl")
     include("test_create_matrix_cecr.jl")
+    include("test_ecr_local_frame.jl")
     include("test_elem_V_bernstein.jl")
     include("test_create_matrix_lagrange.jl")
 

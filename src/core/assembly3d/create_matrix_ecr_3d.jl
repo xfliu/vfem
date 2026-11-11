@@ -226,7 +226,9 @@ function create_matrix_ecr_3d(m::Mesh3D; T::Type = Float64)
         vol = abs(_det3(Jmat)) / T(6)
 
         # Bernstein coeffs of q = |x|² on this element.
-        cq     = _ecr3d_q_coeffs(P)
+        # Computed relative to vertex 1: the basis is unchanged, and the
+        # moments of |x|^2 do not cancel on small elements far from 0.
+        cq     = _ecr3d_q_coeffs(_ecr_translate_to_first_vertex(P))
         m_face = _ecr3d_q_face_avgs(cq)
         m_cell = _ecr3d_q_cell_avg(cq)
         β      = m_cell - sum(m_face) / T(4)

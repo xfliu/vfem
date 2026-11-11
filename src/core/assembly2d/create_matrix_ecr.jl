@@ -108,15 +108,22 @@ function create_matrix_ecr(m::Mesh2D; T::Type = Float64)
         areaK = abs(T(1) / T(2) * ((P[2, 1] - P[1, 1]) * (P[3, 2] - P[1, 2])
                                   - (P[3, 1] - P[1, 1]) * (P[2, 2] - P[1, 2])))
 
-        D = _ecr_local_dof_matrix(P)
+        # Local frame: origin at vertex 1, unit length |P2 - P1|. The ECR
+        # space and its DOFs are invariant under translation and isotropic
+        # scaling; global monomials are ill-conditioned on small elements
+        # far from the origin. Gradients scale by 1/sK, integrals by |K|.
+        Q  = _ecr_translate_to_first_vertex(P)
+        sK = sqrt(Q[2, 1] * Q[2, 1] + Q[2, 2] * Q[2, 2])
+        Pl = Q ./ sK
+        D = _ecr_local_dof_matrix(Pl)
         coeff = D \ Matrix{T}(LinearAlgebra.I, 4, 4)
 
         A_loc = zeros(T, 4, 4)
         M_loc = zeros(T, 4, 4)
         for q in 1:nq
             lam = λ_q[q, :]
-            xq1 = T(lam[1]) * P[1, 1] + T(lam[2]) * P[2, 1] + T(lam[3]) * P[3, 1]
-            xq2 = T(lam[1]) * P[1, 2] + T(lam[2]) * P[2, 2] + T(lam[3]) * P[3, 2]
+            xq1 = T(lam[1]) * Pl[1, 1] + T(lam[2]) * Pl[2, 1] + T(lam[3]) * Pl[3, 1]
+            xq2 = T(lam[1]) * Pl[1, 2] + T(lam[2]) * Pl[2, 2] + T(lam[3]) * Pl[3, 2]
             phi, grad = _ecr_eval_basis(coeff, xq1, xq2)
             wq = T(w_q[q])
             for i in 1:4, j in 1:4
@@ -129,7 +136,7 @@ function create_matrix_ecr(m::Mesh2D; T::Type = Float64)
         for i in 1:4, j in 1:4
             pos += 1
             Irow[pos] = dof_idx[i]; Jcol[pos] = dof_idx[j]
-            Aval[pos] = scaling * A_loc[i, j]
+            Aval[pos] = scaling * A_loc[i, j] / (sK * sK)
             Mval[pos] = scaling * M_loc[i, j]
         end
     end

@@ -51,8 +51,18 @@ const _ECR_G1_NUM = [
 # Local Bernstein-2 coefficient matrix (6×4) of the ECR basis for one
 # physical triangle: columns 1–3 are the edge basis functions, column
 # 4 is the cell-average basis function.
+# Vertex coordinates relative to the first vertex (any dimension, any `T`).
+# The ECR space P1 + span{|x|^2} and its DOFs do not depend on the origin,
+# but the moments of |x|^2 do: in global coordinates they cancel
+# catastrophically on small elements far from the origin (relative error
+# ~ eps*(|x|/h_K)^2). Translating to a vertex removes the cancellation;
+# floating point is scale invariant, so no rescaling is needed here.
+_ecr_translate_to_first_vertex(P::AbstractMatrix) = P .- P[1:1, :]
+
 function _local_ecr_bernstein_coefficients(P::AbstractMatrix{T},
                                            C_cr::AbstractMatrix{T}) where {T<:Real}
+    # Same basis, computed in a local frame (see above).
+    P = _ecr_translate_to_first_vertex(P)
     # ‖P_i‖² and ⟨P_i, P_j⟩ for i ≠ j.
     p1_sq = P[1, 1] * P[1, 1] + P[1, 2] * P[1, 2]
     p2_sq = P[2, 1] * P[2, 1] + P[2, 2] * P[2, 2]
