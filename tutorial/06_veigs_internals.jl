@@ -45,10 +45,12 @@ hdr(s) = (println(); println("="^76); println(s); println("="^76))
 hdr("1. Veigs.inertia: counting eigenvalues by counting signs")
 
 # ---------------------------------------------------------------------------
-# GOTCHA, and you will hit it. On Julia 1.12 `LinearAlgebra` exports its own
-# `inertia`. Under `using LinearAlgebra, Veigs` the bare name `inertia` is
-# ambiguous and resolves to nothing at all -- you get an UndefVarError that
-# looks like Veigs failed to load. Qualify it: `Veigs.inertia(D)`.
+# GOTCHA. On Julia 1.12 `LinearAlgebra` exports its own `inertia`, for
+# factorizations. Veigs therefore exports its function as `verified_inertia`
+# (since 0.1.0), and `Veigs.inertia` is the same function. Under
+# `using LinearAlgebra, Veigs` the bare name `inertia` means the one from
+# LinearAlgebra, which has no method for a block-diagonal `D` -- you get a
+# MethodError. Write `Veigs.inertia(D)` or `verified_inertia(D)`.
 # ---------------------------------------------------------------------------
 println("LinearAlgebra also exports `inertia`? ", isdefined(LinearAlgebra, :inertia))
 

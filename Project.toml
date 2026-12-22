@@ -19,7 +19,7 @@ DelimitedFiles = "1.9.1"
 IntervalArithmetic = "1.0.8"
 LinearAlgebra = "1.10"
 SparseArrays = "1.10"
-Veigs = "0.1"
+Veigs = "0.1.1"
 julia = "1.10"
 
 [extras]
