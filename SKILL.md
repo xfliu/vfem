@@ -18,7 +18,7 @@ Repository: `github.com/xfliu/vfem` (MIT). Read `docs/decisions.md` for *why*,
 deliberately untracked because it pins an absolute local path.
 
 ```bash
-julia --project=. -e 'using Pkg; Pkg.add(url="https://github.com/xfliu/veigs", subdir="VEIGS.jl"); Pkg.instantiate()'
+julia --project=. -e 'using Pkg; Pkg.add(url="https://github.com/xfliu/Veigs.jl", subdir="Veigs.jl"); Pkg.instantiate()'
 julia --project=. -e 'using Pkg; Pkg.test()'      # 7563 assertions, ~3 min
 ```
 

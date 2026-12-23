@@ -71,13 +71,13 @@ Two supporting layers are dimension-neutral and are required by the 3D code:
 
 ## Installation
 
-`vfem` depends on [`Veigs`](https://github.com/xfliu/veigs) for verified
+`vfem` depends on [`Veigs`](https://github.com/xfliu/Veigs.jl) for verified
 generalized eigenvalue enclosures. It is not in the Julia General registry, so
 install it explicitly first:
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/xfliu/veigs", subdir = "VEIGS.jl")
+Pkg.add(url = "https://github.com/xfliu/Veigs.jl", subdir = "Veigs.jl")
 Pkg.add(url = "https://github.com/xfliu/vfem")
 ```
 
@@ -86,7 +86,7 @@ To work on the library itself:
 ```bash
 git clone https://github.com/xfliu/vfem.git
 cd vfem
-julia --project=. -e 'using Pkg; Pkg.add(url="https://github.com/xfliu/veigs", subdir="VEIGS.jl"); Pkg.instantiate()'
+julia --project=. -e 'using Pkg; Pkg.add(url="https://github.com/xfliu/Veigs.jl", subdir="Veigs.jl"); Pkg.instantiate()'
 julia --project=. -e 'using Pkg; Pkg.test()'
 ```
 
@@ -298,7 +298,7 @@ Deferred deliberately; reasoning recorded in
 
 | Repository | Relation |
 | --- | --- |
-| [`xfliu/veigs`](https://github.com/xfliu/veigs) | verified eigenvalue solver — a dependency of this package |
+| [`xfliu/Veigs.jl`](https://github.com/xfliu/Veigs.jl) | verified eigenvalue solver — a dependency of this package |
 | [`xfliu/VFEM2D`](https://github.com/xfliu/VFEM2D) | the MATLAB 2D code base that `src/core/*2d/` is ported from |
 | `xfliu/VFEM_LIB` | the MATLAB 2D/3D reference implementation (private) |
 

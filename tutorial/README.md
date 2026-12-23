@@ -20,7 +20,7 @@ The `--project` flag is required: `VFEM` is unregistered, so its dependencies
 come from this repository's environment. Set up once with:
 
 ```bash
-julia --project=. -e 'using Pkg; Pkg.add(url="https://github.com/xfliu/veigs", subdir="VEIGS.jl"); Pkg.instantiate()'
+julia --project=. -e 'using Pkg; Pkg.add(url="https://github.com/xfliu/Veigs.jl", subdir="Veigs.jl"); Pkg.instantiate()'
 ```
 
 Figures and CSVs are written to the current directory by default. Override
