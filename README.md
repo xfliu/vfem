@@ -77,7 +77,7 @@ install it explicitly first:
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/xfliu/Veigs.jl", subdir = "Veigs.jl")
+Pkg.add(url = "https://github.com/xfliu/Veigs.jl")
 Pkg.add(url = "https://github.com/xfliu/vfem")
 ```
 
@@ -86,7 +86,7 @@ To work on the library itself:
 ```bash
 git clone https://github.com/xfliu/vfem.git
 cd vfem
-julia --project=. -e 'using Pkg; Pkg.add(url="https://github.com/xfliu/Veigs.jl", subdir="Veigs.jl"); Pkg.instantiate()'
+julia --project=. -e 'using Pkg; Pkg.add(url="https://github.com/xfliu/Veigs.jl"); Pkg.instantiate()'
 julia --project=. -e 'using Pkg; Pkg.test()'
 ```
 
